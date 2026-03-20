@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg: #0b0f19;
+  --card: rgba(18,24,40,0.85);
+  --border: rgba(255,255,255,0.08);
+  --accent: #6366f1;
+  --accent2: #ec4899;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(135deg,#0b0f19,#111827);
+  color: var(--text);
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* Background Glow */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(99,102,241,0.15), transparent),
+    radial-gradient(circle at 80% 80%, rgba(236,72,153,0.12), transparent);
+  z-index:0;
+}
+
+/* Page */
+.page {
+  z-index:1;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+
+/* Card */
+.card {
+  width:100%;
+  max-width:400px;
+  padding:30px;
+  border-radius:20px;
+  background:var(--card);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  animation:fadeIn .5s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* Logo */
+.logo-mark {
+  width:50px;
+  height:50px;
+  margin:auto;
+  margin-bottom:15px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.logo-mark svg {
+  width:22px;
+  stroke:white;
+  fill:none;
+  stroke-width:2;
+}
+
+/* Titles */
+.title, h2 {
+  text-align:center;
+  font-family:'Syne',sans-serif;
+  font-size:22px;
+}
+
+.subtitle {
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+/* Inputs */
+.field-group {
+  margin-bottom:15px;
+}
+
+label {
+  font-size:12px;
+  color:var(--muted);
+  display:block;
+  margin-bottom:5px;
+}
+
+.input-wrap {
+  position:relative;
+}
+
+.input-wrap input {
+  width:100%;
+  padding:12px 40px 12px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.05);
+  color:white;
+  outline:none;
+  transition:.3s;
+}
+
+.input-wrap input:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px rgba(99,102,241,0.2);
+}
+
+/* Icons */
+.icon {
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  width:18px;
+  stroke:var(--muted);
+}
+
+/* Button */
+.btn-primary {
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn-primary:hover {
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(99,102,241,0.4);
+}
+
+/* Logout */
+.btn-danger {
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#ef4444,#f97316);
+  color:white;
+  cursor:pointer;
+}
+
+/* Divider */
+.divider {
+  height:1px;
+  background:var(--border);
+  margin:20px 0;
+}
+
+/* Message */
+.msg {
+  margin-top:10px;
+  font-size:13px;
+  text-align:center;
+}
+
+.msg.error { color:#f87171; }
+.msg.success { color:#4ade80; }
+
+/* Footer */
+.footer-link {
+  text-align:center;
+  margin-top:15px;
+  font-size:13px;
+}
+
+.footer-link a {
+  color:var(--accent);
+  text-decoration:none;
+}
+
+/* Profile */
+.profile-header {
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.avatar {
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:auto;
+  font-size:28px;
+}
+
+/* Profile info */
+.profile-info {
+  background:rgba(255,255,255,0.05);
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+.profile-info span {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.profile-info strong {
+  font-size:14px;
+}
+
+/* Skeleton */
+.skeleton-box {
+  height:40px;
+  border-radius:10px;
+  background:linear-gradient(90deg,#1e293b,#334155,#1e293b);
+  animation:shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {background-position:-200px;}
+  100% {background-position:200px;}
+}
